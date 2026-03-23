@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<robot name="mecanum_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:include filename="$(find mecanum_robot_description)/urdf/common_properties.urdf.xacro"/>
+
+  <!-- ═══════════════════════════════════════════════
+       Base footprint — virtual ground-plane link
+  ═══════════════════════════════════════════════ -->
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child  link="base_link"/>
+    <origin xyz="0 0 ${wheel_radius}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ═══════════════════════════════════════════════
+       Chassis
+  ═══════════════════════════════════════════════ -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="5.0"/>
+      <inertia ixx="0.05" ixy="0.0" ixz="0.0"
+                          iyy="0.05" iyz="0.0"
+                                     izz="0.05"/>
+    </inertial>
+  </link>
+
+  <!-- ═══════════════════════════════════════════════
+       Wheels  (x = ±half_wheelbase, y = ±half_trackwidth)
+  ═══════════════════════════════════════════════ -->
+  <xacro:wheel name="fl" x=" ${half_wheelbase}" y=" ${half_trackwidth}"/>
+  <xacro:wheel name="fr" x=" ${half_wheelbase}" y="-${half_trackwidth}"/>
+  <xacro:wheel name="bl" x="-${half_wheelbase}" y=" ${half_trackwidth}"/>
+  <xacro:wheel name="br" x="-${half_wheelbase}" y="-${half_trackwidth}"/>
+
+</robot>

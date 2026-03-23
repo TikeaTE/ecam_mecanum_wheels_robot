@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ═══════════════════════════════════════════════
+       Robot physical constants (match mecanum_drive_node)
+  ═══════════════════════════════════════════════ -->
+  <xacro:property name="wheel_radius"      value="0.04"/>
+  <xacro:property name="wheel_width"       value="0.04"/>
+  <xacro:property name="half_wheelbase"    value="0.12"/>   <!-- x: front-back / 2 -->
+  <xacro:property name="half_trackwidth"   value="0.15"/>   <!-- y: left-right / 2 -->
+
+  <xacro:property name="chassis_length"    value="0.3"/>
+  <xacro:property name="chassis_width"     value="0.24"/>
+  <xacro:property name="chassis_height"    value="0.03"/>
+
+  <!-- ═══════════════════════════════════════════════
+       Materials
+  ═══════════════════════════════════════════════ -->
+  <material name="blue">
+    <color rgba="0.2 0.4 0.8 1.0"/>
+  </material>
+
+  <material name="dark_gray">
+    <color rgba="0.2 0.2 0.2 1.0"/>
+  </material>
+
+  <!-- ═══════════════════════════════════════════════
+       Wheel macro
+       Cylinder default axis is Z; rotated 90° about X
+       to align spin axis with Y.
+  ═══════════════════════════════════════════════ -->
+  <xacro:macro name="wheel" params="name x y">
+
+    <link name="${name}_wheel">
+      <visual>
+        <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+        <material name="dark_gray"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="0.5"/>
+        <inertia ixx="0.001" ixy="0.0" ixz="0.0"
+                             iyy="0.001" iyz="0.0"
+                                         izz="0.001"/>
+      </inertial>
+    </link>
+
+    <joint name="${name}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child  link="${name}_wheel"/>
+      <origin xyz="${x} ${y} ${-chassis_height / 2}" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+
+  </xacro:macro>
+
+</robot>

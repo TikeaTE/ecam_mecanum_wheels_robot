@@ -1,0 +1,27 @@
+[Unit]
+Description=ROS2 Launch File Auto Start
+After=network.target
+
+[Service]
+Type=simple
+User=tikea
+WorkingDirectory=/home/tikea
+
+# Source ROS2 and your workspace, then launch
+ExecStart=/bin/bash -c "source /opt/ros/humble/setup.bash && \
+                        source /home/tikea/ecam_mecanum_wheels_robot/install/setup.bash && \
+                        ros2 launch mecanum_kinematic mecanum_bringup.launch.py"
+
+Restart=on-failure
+RestartSec=5
+
+# Give ROS2 time to shut down cleanly
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target
+
+sudo systemctl daemon-reload
+sudo systemctl enable ros2-launch.service
+sudo systemctl start ros2-launch.service
+sudo systemctl status ros2-launch.service
